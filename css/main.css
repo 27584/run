@@ -1,0 +1,1279 @@
+/* ========================================
+   UCAS校园游戏 - 主样式文件
+   手绘风格设计系统
+   ======================================== */
+
+/* CSS变量 - 颜色系统 */
+:root {
+    /* 主色调 - 暖色系 */
+    --color-primary: #FFB84D;      /* 橙黄色 */
+    --color-primary-light: #FFD68A;
+    --color-primary-dark: #E5A040;
+    
+    --color-secondary: #7EC850;    /* 浅绿色 */
+    --color-secondary-light: #96D866;
+    --color-secondary-dark: #6BB040;
+    
+    /* 辅助色 */
+    --color-accent: #6BB3D9;       /* 柔和的蓝色 */
+    --color-accent-light: #89C5E8;
+    
+    /* 背景色 */
+    --color-bg: #FFF8E7;           /* 米白色 */
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: rgba(255, 248, 231, 0.95);
+    
+    /* 文字色 */
+    --color-text: #2C2C2C;
+    --color-text-light: #666666;
+    --color-text-muted: #999999;
+    
+    /* 边框和装饰 */
+    --color-border: #D4D4D4;
+    --color-border-handdrawn: #5A5A5A;
+    
+    /* 状态色 */
+    --color-success: #7EC850;
+    --color-warning: #FFB84D;
+    --color-error: #FF6B6B;
+    --color-info: #6BB3D9;
+    
+    /* 手绘风格效果 */
+    --shadow-soft: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 4px 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-handdrawn: 3px 3px 0px rgba(90, 90, 90, 0.3);
+    
+    /* 间距系统 */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+    
+    /* 圆角 */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+    --radius-full: 50%;
+    
+    /* 字体 */
+    --font-family-base: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-family-handwrite: 'Noto Sans SC', cursive; /* 如果有手写字体则替换 */
+    
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 24px;
+    --font-size-xxl: 32px;
+    --font-size-display: 48px;
+    
+    /* 动画时间 */
+    --transition-fast: 0.2s;
+    --transition-normal: 0.3s;
+    --transition-slow: 0.5s;
+}
+
+/* 全局基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* 添加手绘风格背景装饰 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 184, 77, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(126, 200, 80, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 应用容器 */
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* 页面容器 */
+#page-container {
+    flex: 1;
+    padding-bottom: 70px; /* 为底部导航留空间 */
+    min-height: 100vh;
+}
+
+/* 页面通用样式 */
+.page {
+    padding: var(--spacing-md);
+    animation: fadeIn var(--transition-normal);
+}
+
+.page-title {
+    font-size: var(--font-size-xl);
+    font-family: var(--font-family-handwrite);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    padding-left: var(--spacing-md);
+}
+
+/* 手绘风格的标题装饰 */
+.page-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    transform: rotate(-1deg);
+    border-radius: 2px;
+}
+
+/* 链接样式 */
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-accent-light);
+}
+
+/* 图片样式 */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+}
+
+/* 选择文字样式 */
+::selection {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* 工具类 */
+.hidden {
+    display: none !important;
+}
+
+/* 地图容器 */
+.map-container {
+    width: 100%;
+    height: calc(100vh - 130px);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.home-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mb-xl { margin-bottom: var(--spacing-xl); }
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mt-xl { margin-top: var(--spacing-xl); }
+
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.p-xl { padding: var(--spacing-xl); }
+
+/* 手绘风格装饰元素 */
+.handdrawn-border {
+    border: 2px solid var(--color-border-handdrawn);
+    border-radius: var(--radius-md);
+    position: relative;
+}
+
+/* 手绘风格的不规则边框效果 */
+.handdrawn-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px solid var(--color-border-handdrawn);
+    border-radius: var(--radius-md);
+    transform: rotate(1deg);
+    opacity: 0.3;
+}
+
+/* 手绘风格的倾斜效果 */
+.handdrawn-tilt {
+    transform: rotate(-2deg);
+}
+
+.handdrawn-tilt-alt {
+    transform: rotate(2deg);
+}
+
+/* 背景装饰 - 涂鸦风格 */
+.decoration-circle {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--color-primary);
+    border-radius: var(--radius-full);
+    position: absolute;
+    opacity: 0.2;
+    transform: rotate(15deg);
+}
+
+.decoration-arrow {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    opacity: 0.15;
+    font-size: 32px;
+    color: var(--color-secondary);
+    transform: rotate(-20deg);
+}
+
+/* 分割线样式 */
+.divider {
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--color-primary) 20%, 
+        var(--color-secondary) 80%, 
+        transparent
+    );
+    margin: var(--spacing-lg) 0;
+    opacity: 0.3;
+    transform: rotate(-1deg);
+}
+
+/* ========================================
+   地图相关样式
+   ======================================== */
+
+.home-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: var(--color-bg-overlay);
+    z-index: 100;
+}
+
+.location-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    background: var(--color-bg-card);
+    padding: 8px 16px;
+    border: 2px solid var(--color-border-handdrawn);
+    border-radius: var(--radius-full);
+    box-shadow: 2px 2px 0 var(--color-border-handdrawn);
+}
+
+.location-status svg {
+    width: 16px;
+    height: 16px;
+}
+
+.location-status.location-found {
+    color: var(--color-secondary);
+}
+
+.location-status.location-error {
+    color: var(--color-error);
+}
+
+.location-status.location-fallback {
+    color: var(--color-accent);
+}
+
+.location-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========================================
+   底部导航按钮
+   ======================================== */
+
+.home-controls {
+    position: fixed;
+    bottom: 70px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: var(--color-bg-overlay);
+    z-index: 100;
+}
+
+.nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-handdrawn);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    box-shadow: 3px 3px 0 var(--color-border-handdrawn);
+}
+
+.nav-btn:hover {
+    background: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 5px 5px 0 var(--color-border-handdrawn);
+}
+
+.nav-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ========================================
+   玩家面板
+   ======================================== */
+
+.players-panel {
+    position: fixed;
+    top: 70px;
+    left: var(--spacing-md);
+    right: var(--spacing-md);
+    max-height: 300px;
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-handdrawn);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-medium);
+    z-index: 200;
+    overflow: hidden;
+}
+
+.players-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    color: white;
+    border-bottom: 2px solid var(--color-border-handdrawn);
+}
+
+.players-panel-icon {
+    font-size: 20px;
+}
+
+.players-panel-title {
+    font-weight: 600;
+    font-size: var(--font-size-md);
+}
+
+.players-list {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.player-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-bottom: 1px dashed var(--color-border);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.player-item:hover {
+    background: var(--color-bg);
+    transform: translateX(-2px);
+}
+
+.player-avatar {
+    font-size: 32px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    border: 2px solid var(--color-border);
+}
+
+.player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+}
+
+.player-score {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.players-empty {
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* ========================================
+   地图占位符
+   ======================================== */
+
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-card) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-placeholder-icon {
+    font-size: 48px;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.6;
+}
+
+.map-placeholder-text {
+    font-size: var(--font-size-md);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+}
+
+.map-placeholder-hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+/* ========================================
+   玩家详情卡片
+   ======================================== */
+
+.player-detail-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-handdrawn);
+    border-radius: var(--radius-lg);
+    box-shadow: 4px 4px 0 var(--color-border-handdrawn);
+    padding: var(--spacing-xl);
+    text-align: center;
+    z-index: 300;
+    min-width: 240px;
+}
+
+.player-detail-avatar {
+    font-size: 64px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    border: 3px solid var(--color-border-handdrawn);
+    margin: 0 auto var(--spacing-md);
+}
+
+.player-detail-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-detail-name {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+}
+
+.player-detail-score {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-lg);
+}
+
+.player-detail-close {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: var(--color-primary);
+    color: white;
+    border: 2px solid var(--color-border-handdrawn);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-fast);
+}
+
+.player-detail-close:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   Leaflet 自定义样式
+   ======================================== */
+
+.custom-user-marker {
+    z-index: 1000;
+}
+
+.user-marker-inner {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-error);
+    border: 3px solid var(--color-border-handdrawn);
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+    transform: rotate(-2deg);
+}
+
+.user-marker-inner svg {
+    width: 22px;
+    height: 22px;
+    color: white;
+}
+
+.user-marker-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid var(--color-border-handdrawn);
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+    overflow: hidden;
+    animation: pulse 2s infinite;
+    background: white;
+}
+
+.user-marker-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.custom-point-marker {
+    z-index: 900;
+}
+
+.point-marker-inner {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 3px solid var(--color-border-handdrawn);
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: marker-pulse 2s infinite;
+}
+
+.point-marker-inner.nearby {
+    animation: marker-pulse 1s infinite;
+}
+
+.point-marker-inner svg {
+    width: 16px;
+    height: 16px;
+    color: white;
+}
+
+.custom-player-marker {
+    z-index: 850;
+}
+
+.player-marker-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    border: 3px solid var(--color-border-handdrawn);
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-marker-icon svg {
+    width: 16px;
+    height: 16px;
+    color: white;
+}
+
+.player-marker-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid var(--color-border-handdrawn);
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    overflow: hidden;
+    background: white;
+}
+
+.player-marker-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-marker-name {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-bg-card);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.poi-marker {
+    z-index: 800;
+}
+
+.poi-marker-inner {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-text-muted);
+}
+
+.poi-marker-inner svg {
+    width: 14px;
+    height: 14px;
+    color: white;
+}
+
+.poi-marker-inner.poi-food {
+    background: #FF5722;
+}
+
+.poi-marker-inner.poi-shop {
+    background: #9C27B0;
+}
+
+.poi-marker-inner.poi-tourism {
+    background: #2196F3;
+}
+
+.poi-marker-inner.poi-historic {
+    background: #795548;
+}
+
+.poi-marker-inner.poi-park {
+    background: #4CAF50;
+}
+
+.poi-marker-inner.poi-peak {
+    background: #00BCD4;
+}
+
+.poi-marker-inner.poi-city {
+    background: #FF9800;
+}
+
+.poi-marker-inner.poi-default {
+    background: var(--color-text-muted);
+}
+
+.leaflet-control-zoom {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    border: 2px solid var(--color-border-handdrawn);
+    box-shadow: 3px 3px 0 var(--color-border-handdrawn);
+    border-radius: 0;
+    overflow: hidden;
+    z-index: 200;
+}
+
+.leaflet-control-zoom a {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    border: none;
+    border-bottom: 2px solid var(--color-border-handdrawn);
+    font-size: 1.2rem;
+    font-weight: 700;
+    transition: all 0.15s;
+}
+
+.leaflet-control-zoom a:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.leaflet-control-zoom a.leaflet-control-zoom-out {
+    border-bottom: none;
+}
+
+.leaflet-popup {
+    border: 2px solid var(--color-border-handdrawn);
+    box-shadow: 3px 3px 0 var(--color-border-handdrawn);
+    border-radius: 0;
+}
+
+.leaflet-popup-content-wrapper {
+    background: var(--color-bg-card);
+    border-radius: 0;
+}
+
+.leaflet-popup-content {
+    padding: 12px 16px;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+}
+
+.leaflet-popup-tip {
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-handdrawn);
+}
+
+.leaflet-control-attribution {
+    display: none;
+}
+
+.sidebar-toggle-btn {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 200;
+    width: 44px;
+    height: 44px;
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-handdrawn);
+    box-shadow: 2px 2px 0 var(--color-border-handdrawn);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-toggle-btn svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-text);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 50;
+}
+
+/* ========================================
+   动画
+   ======================================== */
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes marker-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+/* ========================================
+   个人中心页面样式 - ID卡片风格
+   ======================================== */
+
+.profile-page {
+    display: flex;
+    justify-content: center;
+    padding: 20px 16px;
+    min-height: 100vh;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    padding: 56px 32px 32px;
+    position: relative;
+    background: white;
+    border: 2px solid var(--color-border-handdrawn);
+    box-shadow: 4px 4px 0 var(--color-border-handdrawn);
+    border-radius: 0;
+}
+
+.profile-card.not-logged-in {
+    padding: 40px 32px;
+}
+
+.profile-postmark {
+    position: absolute;
+    top: 44px;
+    right: 12px;
+    width: 68px;
+    height: 68px;
+    font-size: 0.5rem;
+    transform: rotate(-12deg);
+    opacity: 0.85;
+    z-index: 2;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+}
+
+.postmark-top, .postmark-bottom {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.postmark-date {
+    font-size: 0.6rem;
+    margin: 2px 0;
+}
+
+.profile-header-strip {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--color-text) 0,
+        var(--color-text) 6px,
+        white 6px,
+        white 12px
+    );
+    color: white;
+    font-family: monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.stamp-date {
+    background: white;
+    color: var(--color-text);
+    padding: 2px 6px;
+    border: 1px solid var(--color-text);
+}
+
+.profile-num {
+    font-family: monospace;
+}
+
+.profile-avatar-wrapper {
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+    width: 88px;
+    margin: 16px auto 14px;
+}
+
+.profile-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 0;
+    background: linear-gradient(135deg, #e8b94a 0%, #c66a3f 100%);
+    border: 3px solid var(--color-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-text);
+    box-shadow: 3px 3px 0 var(--color-text);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.avatar-initial {
+    position: relative;
+    z-index: 1;
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.profile-avatar-edit {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--color-accent);
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+    z-index: 2;
+}
+
+.profile-avatar-edit:hover {
+    opacity: 1;
+}
+
+.profile-avatar-edit svg {
+    width: 14px;
+    height: 14px;
+    color: white;
+}
+
+.profile-nickname {
+    font-size: 1.6rem;
+    color: var(--color-text);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--color-text);
+    border-image: repeating-linear-gradient(90deg, var(--color-text) 0 6px, transparent 6px 10px) 2;
+    padding-bottom: 8px;
+    display: inline-block;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.profile-nickname:hover {
+    color: var(--color-accent);
+}
+
+.profile-username {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 22px;
+    font-family: monospace;
+    letter-spacing: 0.5px;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 16px 0;
+    border-top: 1.5px dashed var(--color-text-muted);
+    border-bottom: 1.5px dashed var(--color-text-muted);
+    margin-bottom: 20px;
+}
+
+.profile-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+}
+
+.profile-stat + .profile-stat::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 20%;
+    height: 60%;
+    border-left: 1.5px dashed var(--color-text-muted);
+}
+
+.profile-stat svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-text);
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.profile-btn {
+    flex: 1;
+    padding: 12px;
+    background: white;
+    border: 2px solid var(--color-border-handdrawn);
+    box-shadow: 2px 2px 0 var(--color-border-handdrawn);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    transition: all 0.2s;
+    border-radius: 0;
+}
+
+.profile-btn:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--color-border-handdrawn);
+    background: var(--color-bg);
+}
+
+.profile-btn.primary {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary-dark);
+    box-shadow: 2px 2px 0 var(--color-primary-dark);
+}
+
+.profile-btn.primary:hover {
+    background: var(--color-primary-dark);
+    box-shadow: 1px 1px 0 var(--color-primary-dark);
+}
+
+.profile-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.profile-version {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--color-text-muted);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+}
+
+.version-dot {
+    color: var(--color-error);
+    margin: 0 8px;
+}
+
+.lock-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.login-hint {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   响应式
+   ======================================== */
+
+@media (max-width: 900px) {
+    .home-content {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .map-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .explore-sidebar {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 70%;
+        max-height: 500px;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        box-shadow: 0 -3px 0 var(--color-border-handdrawn);
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+        z-index: 200;
+    }
+
+    .explore-sidebar.open {
+        transform: translateY(0);
+    }
+
+    .sidebar-overlay {
+        display: block;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .sidebar-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .sidebar-toggle-btn {
+        display: flex;
+    }
+
+    .home-header {
+        padding: var(--spacing-sm);
+    }
+
+    .home-header h2 {
+        font-size: var(--font-size-md);
+    }
+}

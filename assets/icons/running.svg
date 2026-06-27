@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- 手绘风格的跑步人物 -->
+  
+  <!-- 头部 - 略微不规则的圆 -->
+  <circle cx="19.5" cy="7" r="3.5" 
+          fill="none" 
+          stroke="#FFB84D" 
+          stroke-width="2.5"
+          stroke-linecap="round"/>
+  
+  <!-- 身体 - 弯曲的躯干 -->
+  <path d="M 18.5 10.5 Q 18.3 11.2, 16 16.5 Q 15.7 17.2, 15.5 17.8"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 前腿 - 迈出的腿 -->
+  <path d="M 15.5 17.8 Q 15.3 18.5, 18.5 24 Q 19 25, 20 26.5"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 后腿 - 蹬地的腿 -->
+  <path d="M 15.5 17.8 Q 14.8 18.2, 10 21 Q 9 21.5, 7.5 22.5"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 前臂 - 向前摆动 -->
+  <path d="M 17.5 12.5 Q 18.2 12.8, 23 14 Q 24.5 14.5, 26.5 15.5"
+        fill="none" 
+        stroke="#7EC850" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 后臂 - 向后摆动 -->
+  <path d="M 16 14.5 Q 15.2 14.8, 11 12 Q 10 11.5, 8 10.5"
+        fill="none" 
+        stroke="#7EC850" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 运动轨迹线 -->
+  <path d="M 5 28 Q 5.5 28.2, 7 28 Q 8.5 27.8, 9 28.5" 
+        fill="none" 
+        stroke="#7EC850" 
+        stroke-width="1.5" 
+        stroke-linecap="round" 
+        opacity="0.6"/>
+  <path d="M 23 28 Q 24 28.2, 26 28 Q 28 27.8, 29 28.5" 
+        fill="none" 
+        stroke="#7EC850" 
+        stroke-width="1.5" 
+        stroke-linecap="round" 
+        opacity="0.6"/>
+</svg>

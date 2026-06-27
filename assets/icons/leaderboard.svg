@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- 手绘风格的奖杯 -->
+  
+  <!-- 杯身左半边 -->
+  <path d="M 10 10 Q 9 11, 8.5 13 Q 8 15, 8.5 17 Q 9.5 20, 12 22 Q 14 23, 15.5 23.5"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 杯身右半边 -->
+  <path d="M 22 10 Q 23 11, 23.5 13 Q 24 15, 23.5 17 Q 22.5 20, 20 22 Q 18 23, 16.5 23.5"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 杯口顶部 -->
+  <path d="M 10 10 Q 16 10.5, 22 10"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round"/>
+  
+  <!-- 左侧把手 -->
+  <path d="M 8.5 11 Q 5 11, 5 14 Q 5 17, 8 17"
+        fill="none" 
+        stroke="#7EC850" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 右侧把手 -->
+  <path d="M 23.5 11 Q 27 11, 27 14 Q 27 17, 24 17"
+        fill="none" 
+        stroke="#7EC850" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 底座连接 -->
+  <path d="M 13 23.5 Q 13.5 24.5, 13 25.5"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round"/>
+  <path d="M 19 23.5 Q 18.5 24.5, 19 25.5"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round"/>
+  
+  <!-- 底座 -->
+  <path d="M 11 26 Q 11 25.8, 21 26"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round"/>
+  <path d="M 10 27.5 Q 10.5 27.3, 22 27.5"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round"/>
+  <path d="M 9.5 29 Q 10 29.2, 22.5 29"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round"/>
+  
+  <!-- 星星装饰 -->
+  <path d="M 16 14 L 16.5 15.5 L 18 15.5 Q 17 16.3, 17.3 17.5 L 16 16.8 L 14.7 17.5 Q 15 16.3, 14 15.5 L 15.5 15.5 Z"
+        fill="#FFB84D" 
+        stroke="none"/>
+</svg>

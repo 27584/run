@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- 手绘风格的地图定位标记 -->
+  
+  <!-- 定位标记主体 - 不规则的泪滴形状 -->
+  <path d="M 16 28 Q 15.8 27.8, 9 18 Q 7 15, 7 12 Q 7 7, 11 5 Q 13 4, 16 4 Q 19 4, 21 5 Q 25 7, 25 12 Q 25 15, 23 18 Q 16.2 27.8, 16 28"
+        fill="none" 
+        stroke="#FFB84D" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- 内部圆圈 - 定位点 -->
+  <circle cx="16" cy="12" r="4" 
+          fill="none" 
+          stroke="#7EC850" 
+          stroke-width="2.5"
+          stroke-linecap="round"/>
+  
+  <!-- 定位点中心小圆 -->
+  <circle cx="16" cy="12" r="1.5" 
+          fill="#FFB84D"/>
+  
+  <!-- 底部小装饰线 -->
+  <path d="M 16 28 Q 16 29, 15.5 29.5" 
+        fill="none" 
+        stroke="#7EC850" 
+        stroke-width="2" 
+        stroke-linecap="round"
+        opacity="0.6"/>
+  
+  <!-- 周围的小点装饰 - 模拟手绘的随意性 -->
+  <circle cx="20" cy="8" r="0.8" fill="#7EC850" opacity="0.7"/>
+  <circle cx="11" cy="10" r="0.8" fill="#7EC850" opacity="0.7"/>
+  <circle cx="22" cy="15" r="0.8" fill="#FFB84D" opacity="0.6"/>
+</svg>

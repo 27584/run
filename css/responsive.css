@@ -1,0 +1,435 @@
+/* ========================================
+   UCAS校园游戏 - 响应式样式
+   移动优先设计系统
+   ======================================== */
+
+/* ===== 移动端基础样式（320px - 428px） ===== */
+
+/* 小屏幕手机（320px - 374px） */
+@media screen and (max-width: 374px) {
+    :root {
+        --font-size-md: 14px;
+        --font-size-lg: 16px;
+        --font-size-xl: 20px;
+        --spacing-md: 12px;
+        --spacing-lg: 20px;
+    }
+    
+    .navbar-item {
+        padding: var(--spacing-xs);
+    }
+    
+    .navbar-icon {
+        font-size: var(--font-size-lg);
+    }
+    
+    .navbar-label {
+        font-size: 10px;
+    }
+    
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-lg);
+    }
+    
+    .card {
+        padding: var(--spacing-md);
+    }
+    
+    .avatar {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .avatar-lg {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* 标准手机（375px - 428px） - 这是基础设计 */
+@media screen and (min-width: 375px) and (max-width: 428px) {
+    /* 保持基础样式 */
+}
+
+/* ===== 平板样式（429px - 768px） ===== */
+
+@media screen and (min-width: 429px) {
+    :root {
+        --font-size-xl: 26px;
+        --font-size-xxl: 36px;
+        --spacing-xl: 36px;
+        --spacing-xxl: 56px;
+    }
+    
+    /* 页面布局优化 */
+    .page {
+        padding: var(--spacing-lg);
+    }
+    
+    /* 导航栏优化 */
+    .navbar {
+        padding: var(--spacing-md) var(--spacing-xl);
+    }
+    
+    .navbar-item {
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+    
+    .navbar-icon {
+        font-size: 28px;
+    }
+    
+    /* 卡片网格布局 */
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+    
+    /* 按钮尺寸调整 */
+    .btn-lg {
+        padding: var(--spacing-lg) var(--spacing-xxl);
+    }
+    
+    /* 头像尺寸 */
+    .avatar-lg {
+        width: 150px;
+        height: 150px;
+    }
+    
+    /* 进度环尺寸 */
+    .progress-ring {
+        width: 180px;
+        height: 180px;
+    }
+    
+    /* 列表项优化 */
+    .list-item {
+        padding: var(--spacing-lg);
+    }
+}
+
+/* ===== 桌面端样式（> 768px） ===== */
+
+@media screen and (min-width: 769px) {
+    :root {
+        --font-size-display: 56px;
+    }
+    
+    /* 最大宽度限制，居中布局 */
+    #app {
+        max-width: 768px;
+        margin: 0 auto;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* 页面容器优化 */
+    #page-container {
+        padding-bottom: 90px;
+    }
+    
+    /* 导航栏高度增加 */
+    .navbar {
+        padding: var(--spacing-lg) var(--spacing-xl);
+        height: 90px;
+    }
+    
+    .navbar-item {
+        padding: var(--spacing-lg);
+        gap: var(--spacing-md);
+    }
+    
+    /* 卡片网格优化 */
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-lg);
+    }
+    
+    /* 页面标题装饰增强 */
+    .page-title::before {
+        height: 3px;
+    }
+    
+    /* 手绘效果增强 */
+    .card::before {
+        opacity: 0.3;
+        transform: rotate(2deg);
+    }
+    
+    .btn::before {
+        opacity: 0.4;
+    }
+    
+    /* 更大的触摸区域 */
+    .btn,
+    .navbar-item,
+    .list-item {
+        min-height: 48px;
+    }
+    
+    /* 悬停效果增强 */
+    .card:hover {
+        transform: translateY(-4px) rotate(-2deg);
+    }
+    
+    .navbar-item:hover {
+        transform: scale(1.1);
+    }
+    
+    /* 头像尺寸 */
+    .avatar-lg {
+        width: 180px;
+        height: 180px;
+    }
+    
+    /* 进度环尺寸 */
+    .progress-ring {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .progress-ring-circle {
+        border-width: 12px;
+    }
+    
+    .progress-ring-progress {
+        border-width: 12px;
+    }
+}
+
+/* ===== 大屏幕优化（> 1024px） ===== */
+
+@media screen and (min-width: 1025px) {
+    /* 更大的最大宽度 */
+    #app {
+        max-width: 900px;
+    }
+    
+    /* 卡片网格更大 */
+    .card-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    /* 增强手绘装饰 */
+    .decoration-circle,
+    .decoration-arrow {
+        opacity: 0.25;
+    }
+}
+
+/* ===== 横屏优化 ===== */
+
+@media screen and (orientation: landscape) and (max-width: 768px) {
+    /* 导航栏高度减少 */
+    .navbar {
+        height: 60px;
+        padding: var(--spacing-sm) var(--spacing-xl);
+    }
+    
+    #page-container {
+        padding-bottom: 70px;
+    }
+    
+    /* 横向布局优化 */
+    .page {
+        display: flex;
+        flex-direction: row;
+        gap: var(--spacing-lg);
+    }
+    
+    /* 卡片横向排列 */
+    .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    /* 头像侧边显示 */
+    .profile-header {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-xl);
+    }
+    
+    .profile-avatar {
+        flex-shrink: 0;
+    }
+    
+    .profile-info {
+        flex: 1;
+    }
+}
+
+/* ===== 打印样式 ===== */
+
+@media print {
+    /* 隐藏导航栏和加载动画 */
+    .navbar,
+    .loading-screen,
+    .modal-container {
+        display: none !important;
+    }
+    
+    /* 页面容器优化 */
+    #page-container {
+        padding-bottom: 0;
+    }
+    
+    /* 移除动画 */
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    /* 移除阴影 */
+    .card,
+    .btn {
+        box-shadow: none !important;
+        border: 2px solid #000;
+    }
+    
+    /* 显示链接URL */
+    a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 10px;
+        color: #666;
+    }
+    
+    /* 优化颜色 */
+    body {
+        background: white;
+        color: black;
+    }
+}
+
+/* ===== 高分辨率优化 ===== */
+
+@media screen and (-webkit-min-device-pixel-ratio: 2), 
+       screen and (min-resolution: 192dpi) {
+    /* 更精细的边框 */
+    .card::before,
+    .btn::before,
+    .handdrawn-border::before {
+        border-width: 3px;
+    }
+    
+    /* 更清晰的手绘效果 */
+    .handdrawn-circle {
+        border-width: 5px;
+    }
+    
+    .handdrawn-circle::before {
+        border-width: 5px;
+    }
+}
+
+/* ===== 暗色模式支持（可选） ===== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #2A2A2A;
+        --color-bg-card: #3A3A3A;
+        --color-bg-overlay: rgba(42, 42, 42, 0.95);
+        --color-text: #E5E5E5;
+        --color-text-light: #B5B5B5;
+        --color-text-muted: #888888;
+        --color-border: #555555;
+        --color-border-handdrawn: #888888;
+    }
+    
+    /* 调整主色调亮度 */
+    :root {
+        --color-primary: #FFD68A;
+        --color-primary-light: #FFE0B0;
+        --color-primary-dark: #FFB84D;
+        
+        --color-secondary: #96D866;
+        --color-secondary-light: #B0E880;
+        --color-secondary-dark: #7EC850;
+        
+        --color-accent: #89C5E8;
+        --color-accent-light: #A0D5F0;
+    }
+    
+    /* 调整阴影 */
+    :root {
+        --shadow-soft: 2px 2px 8px rgba(255, 255, 255, 0.1);
+        --shadow-medium: 4px 4px 12px rgba(255, 255, 255, 0.15);
+        --shadow-handdrawn: 3px 3px 0px rgba(136, 136, 136, 0.3);
+    }
+    
+    /* 调整背景装饰 */
+    body::before {
+        background-image: 
+            radial-gradient(circle at 20% 30%, rgba(255, 214, 138, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(150, 216, 102, 0.15) 0%, transparent 50%);
+    }
+    
+    /* 调整滚动条 */
+    ::-webkit-scrollbar-track {
+        background: var(--color-bg);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-border);
+    }
+}
+
+/* ===== 触摸设备优化 ===== */
+
+@media (hover: none) and (pointer: coarse) {
+    /* 更大的触摸区域 */
+    .btn,
+    .navbar-item,
+    .list-item {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* 移除悬停效果 */
+    .btn:hover,
+    .card:hover,
+    .navbar-item:hover,
+    .list-item:hover {
+        transform: none;
+    }
+    
+    /* 增强点击反馈 */
+    .btn:active,
+    .navbar-item:active,
+    .list-item:active {
+        transform: scale(0.95);
+    }
+    
+    /* 移除悬停时的伪元素变化 */
+    .btn:hover::before,
+    .card:hover::before {
+        transform: inherit;
+    }
+}
+
+/* ===== 无障碍优化 ===== */
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    :root {
+        --color-text: #000000;
+        --color-text-light: #000000;
+        --color-border-handdrawn: #000000;
+    }
+    
+    .btn,
+    .card,
+    .input {
+        border-width: 3px;
+    }
+    
+    .btn::before,
+    .card::before {
+        opacity: 0.6;
+    }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+    /* 已经在animations.css中处理 */
+}

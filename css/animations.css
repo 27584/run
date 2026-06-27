@@ -1,0 +1,530 @@
+/* ========================================
+   UCAS校园游戏 - 动画样式
+   手绘风格动画效果
+   ======================================== */
+
+/* ===== 基础动画 ===== */
+
+/* 淡入淡出 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* 淡入上升 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 淡入下降 */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 缩放淡入 */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===== 手绘风格动画 ===== */
+
+/* 手绘风格的旋转效果 */
+@keyframes handdrawn-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(90deg) scale(1.1);
+    }
+    50% {
+        transform: rotate(180deg) scale(0.95);
+    }
+    75% {
+        transform: rotate(270deg) scale(1.05);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* 手绘风格的跳动效果 */
+@keyframes handdrawn-bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    25% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+    50% {
+        transform: translateY(0) rotate(2deg);
+    }
+    75% {
+        transform: translateY(-5px) rotate(-1deg);
+    }
+}
+
+/* 手绘风格的晃动效果 */
+@keyframes handdrawn-wobble {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+    75% {
+        transform: rotate(-2deg);
+    }
+}
+
+/* 手绘风格的脉动效果 */
+@keyframes handdrawn-pulse {
+    0%, 100% {
+        transform: scale(1) rotate(-1deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05) rotate(1deg);
+        opacity: 0.9;
+    }
+}
+
+/* 手绘风格的滑动效果 */
+@keyframes handdrawn-slide {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateX(20px) rotate(2deg);
+    }
+    100% {
+        transform: translateX(0) rotate(-2deg);
+    }
+}
+
+/* ===== 加载动画 ===== */
+
+/* 加载点的动画 */
+@keyframes loading-dots {
+    0%, 20% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+    80%, 100% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+}
+
+/* 旋转加载 */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== 交互动画 ===== */
+
+/* 悬停时的手绘效果 */
+@keyframes hover-handdrawn {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-3px) rotate(2deg);
+    }
+    100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+}
+
+/* 点击时的按压效果 */
+@keyframes press-down {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 摇晃提示效果 */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px) rotate(-2deg);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px) rotate(2deg);
+    }
+}
+
+/* ===== 特殊效果动画 ===== */
+
+/* 数字滚动动画 */
+@keyframes number-scroll {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 画出线条动画 */
+@keyframes draw-line {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* 弹出效果 */
+@keyframes pop-in {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(5deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(-2deg);
+        opacity: 1;
+    }
+}
+
+/* 飘落效果 */
+@keyframes float-down {
+    0% {
+        transform: translateY(-100px) rotate(15deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) rotate(-2deg);
+        opacity: 1;
+    }
+}
+
+/* ===== 页面转场动画 ===== */
+
+/* 滑入效果（左） */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%) rotate(-5deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* 滑入效果（右） */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%) rotate(5deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* 滑入效果（上） */
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%) rotate(5deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* 滑入效果（下） */
+@keyframes slideInDown {
+    from {
+        transform: translateY(-100%) rotate(-5deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* ===== 地图标记动画 ===== */
+
+/* 地图标记的跳动 */
+@keyframes marker-bounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.1);
+    }
+}
+
+/* 地图标记的脉动 */
+@keyframes marker-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+/* 地图标记的出现 */
+@keyframes marker-appear {
+    0% {
+        transform: scale(0) translateY(20px) rotate(10deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.2) translateY(-10px) rotate(-5deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* ===== 轨迹动画 ===== */
+
+/* 轨迹线的绘制 */
+@keyframes track-draw {
+    from {
+        stroke-dashoffset: 1000;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* 轨迹点的出现 */
+@keyframes track-point-appear {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== 进度动画 ===== */
+
+/* 进度条的填充 */
+@keyframes progress-fill {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* 进度环的旋转 */
+@keyframes progress-ring-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== 微交互动画 ===== */
+
+/* 按钮点击涟漪效果 */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* 成功动画 */
+@keyframes success-check {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* 错误动画 */
+@keyframes error-shake {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px) rotate(-3deg);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px) rotate(3deg);
+    }
+}
+
+/* ===== 动画工具类 ===== */
+
+.animate-fadeIn {
+    animation: fadeIn var(--transition-normal) ease-out;
+}
+
+.animate-fadeOut {
+    animation: fadeOut var(--transition-normal) ease-in forwards;
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp var(--transition-normal) ease-out;
+}
+
+.animate-scaleIn {
+    animation: scaleIn var(--transition-normal) ease-out;
+}
+
+.animate-handdrawn-bounce {
+    animation: handdrawn-bounce 1s ease-in-out infinite;
+}
+
+.animate-handdrawn-wobble {
+    animation: handdrawn-wobble 0.5s ease-in-out infinite;
+}
+
+.animate-handdrawn-pulse {
+    animation: handdrawn-pulse 1.5s ease-in-out infinite;
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.animate-pop-in {
+    animation: pop-in 0.5s ease-out;
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft var(--transition-normal) ease-out;
+}
+
+.animate-slideInRight {
+    animation: slideInRight var(--transition-normal) ease-out;
+}
+
+.animate-slideInUp {
+    animation: slideInUp var(--transition-normal) ease-out;
+}
+
+/* 延迟动画 */
+.animation-delay-sm {
+    animation-delay: 0.2s;
+}
+
+.animation-delay-md {
+    animation-delay: 0.3s;
+}
+
+.animation-delay-lg {
+    animation-delay: 0.5s;
+}
+
+/* ===== 动画暂停 ===== */
+
+.paused {
+    animation-play-state: paused;
+}
+
+/* 减少动画（性能优化） */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
